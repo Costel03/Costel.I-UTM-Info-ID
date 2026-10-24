@@ -1,0 +1,171 @@
+#include <iostream>
+
+using namespace std;
+
+// Maximum possible number of elements
+const int N = 100; 
+
+struct SequentialList {
+    int elements[N];
+    int size = 0;
+};
+
+void insertElement(SequentialList& list) {
+    if (list.size >= N) {
+        cout << "Eroare: Lista este plina!\n";
+        return;
+    }
+    
+    int val, pos;
+    cout << "Introduceti valoarea: ";
+    cin >> val;
+    cout << "Introduceti pozitia (0 - " << list.size << "): ";
+    cin >> pos;
+
+    if (pos < 0 || pos > list.size) {
+        cout << "Eroare: Pozitie invalida!\n";
+        return;
+    }
+
+    // Shift elements to the right to make room
+    for (int i = list.size; i > pos; --i) {
+        list.elements[i] = list.elements[i - 1];
+    }
+    
+    list.elements[pos] = val;
+    list.size++;
+    cout << "Element adaugat cu succes.\n";
+}
+
+void deleteElement(SequentialList& list) {
+    if (list.size == 0) {
+        cout << "Eroare: Lista este goala!\n";
+        return;
+    }
+    
+    int pos;
+    cout << "Introduceti pozitia elementului de sters (0 - " << list.size - 1 << "): ";
+    cin >> pos;
+
+    if (pos < 0 || pos >= list.size) {
+        cout << "Eroare: Pozitie invalida!\n";
+        return;
+    }
+
+    int deletedVal = list.elements[pos];
+    
+    // Shift elements to the left to fill the gap
+    for (int i = pos; i < list.size - 1; ++i) {
+        list.elements[i] = list.elements[i + 1];
+    }
+    
+    list.size--;
+    cout << "Elementul sters este: " << deletedVal << "\n";
+}
+
+void accessElement(const SequentialList& list) {
+    if (list.size == 0) {
+        cout << "Eroare: Lista este goala!\n";
+        return;
+    }
+    
+    int pos;
+    cout << "Introduceti pozitia (0 - " << list.size - 1 << "): ";
+    cin >> pos;
+
+    if (pos < 0 || pos >= list.size) {
+        cout << "Eroare: Pozitie invalida!\n";
+        return;
+    }
+
+    cout << "Elementul de pe pozitia " << pos << " este: " << list.elements[pos] << "\n";
+}
+
+void modifyElement(SequentialList& list) {
+    if (list.size == 0) {
+        cout << "Eroare: Lista este goala!\n";
+        return;
+    }
+    
+    int pos, newVal;
+    cout << "Introduceti pozitia (0 - " << list.size - 1 << "): ";
+    cin >> pos;
+
+    if (pos < 0 || pos >= list.size) {
+        cout << "Eroare: Pozitie invalida!\n";
+        return;
+    }
+
+    cout << "Introduceti noua valoare: ";
+    cin >> newVal;
+    list.elements[pos] = newVal;
+    cout << "Element modificat cu succes.\n";
+}
+
+void createList(SequentialList& list) {
+    int count;
+    cout << "Cate elemente doriti sa introduceti? (max " << N << "): ";
+    cin >> count;
+
+    if (count < 0 || count > N) {
+        cout << "Eroare: Numar invalid!\n";
+        return;
+    }
+
+    list.size = count;
+    cout << "Introduceti elementele in ordine:\n";
+    for (int i = 0; i < count; ++i) {
+        cout << "Element " << i << ": ";
+        cin >> list.elements[i];
+    }
+    cout << "Lista creata cu succes.\n";
+}
+
+void printList(const SequentialList& list) {
+    if (list.size == 0) {
+        cout << "Lista este goala.\n";
+        return;
+    }
+    
+    cout << "Elementele listei: ";
+    for (int i = 0; i < list.size; ++i) {
+        cout << list.elements[i] << " ";
+    }
+    cout << "\n";
+}
+
+int main() {
+    SequentialList myList;
+    int optiune;
+
+    while (true) {
+        cout << "\n=== MENIU ===\n";
+        cout << "1. Introducere elem\n";
+        cout << "2. Stergere elem\n";
+        cout << "3. Accesare elem\n";
+        cout << "4. Modificare elem\n";
+        cout << "5. Creare lista\n";
+        cout << "6. Afisare lista\n";
+        cout << "Alegeti o optiune (Orice alt input pentru exit): ";
+        
+        // Check if the input is a valid integer, exit if it's a character/string
+        if (!(cin >> optiune)) {
+            break; 
+        }
+
+        switch (optiune) {
+            case 1: insertElement(myList); break;
+            case 2: deleteElement(myList); break;
+            case 3: accessElement(myList); break;
+            case 4: modifyElement(myList); break;
+            case 5: createList(myList); break;
+            case 6: printList(myList); break;
+            default:
+                // Any number outside 1-6 exits the program
+                cout << "Iesire din program...\n";
+                return 0;
+        }
+    }
+
+    return 0;
+}
