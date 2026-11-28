@@ -1,0 +1,7 @@
+[2026-11-28T10:57:48.624Z][INFO] Command-line: 'C:\\Program Files\\Unity\\Hub\\Editor\\6000.6.11f1\\Editor\\Data\\Resources\\PackageManager\\Server\\UnityPackageManager.exe' server -s 29956 --ipc-path Unity-Upm-29956 -l 2 --log-file C:\\Users\\iacob\\Documents\\repos\\Costel.I-UTM-Info-ID\\Anul/Logs/upm.log
+[2026-11-28T10:57:48.626Z][INFO] Detected environment variables:
+  GIT_ASKPASS=
+  GIT_TERMINAL_PROMPT=0
+[2026-11-28T10:57:48.665Z][INFO] IPC server started (IPC path=Unity-Upm-29956).
+[2026-11-28T10:57:48.665Z][INFO] Hint: To connect to this UPM instance, launch Unity with the command-line parameter -upmIpcPath Upm-29956.
+[2026-11-28T10:57:58.744Z][INFO] Shutting down UnityPackageManager.exe: parent process [29956] is no longer running.
