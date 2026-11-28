@@ -1,0 +1,62 @@
+{\rtf1\ansi\deff0
+{\fonttbl{\f0 Calibri;}{\f1 Courier New;}}
+\paperw11906\paperh16838\margl1440\margr1440\margt1440\margb1440
+\fs32\b FOREST QUEST\b0\par
+\fs22 Joc 2D realizat in Unity 6000.6.11f1, cu Universal Render Pipeline 17.6\par
+\par
+\b 1. Conceptul si obiectivul jocului\b0\par
+Forest Quest este un joc platformer 2D. Jucatorul controleaza un aventurier desenat din piese grafice care traverseaza o padure, evita pericolele, aduna monede aurii si ajunge la steagul de final. Obiectivul este obtinerea unui scor cat mai mare si depasirea celui mai bun rezultat anterior.\par
+\par
+\b 2. Scenelor si obiectele utilizate\b0\par
+\b MainMenu:\b0 ecranul initial creat la pornire. Include titlul Forest Quest, un subtitlu, butonul Joaca si butonul Iesire.\par
+\b Level1:\b0 nivelul creat la apasarea butonului Joaca. Include un traseu extins, noua platforme cu strat de iarba si detalii de piatra, dealuri, copaci si tufisuri, un personaj animat, noua monede aurii, sase gandaci patrulatori, trei zone de pericol, un checkpoint si steagul de final.\par
+\b GameOver:\b0 ecranul creat la finalizarea nivelului sau pierderea vietilor. Afiseaza scorul, recordul si butoanele pentru revenirea la meniu sau reluarea jocului.\par
+\par
+\b 3. Mecanici de joc\b0\par
+\b Miscarea:\b0 jucatorul se deplaseaza pe orizontala cu tastele A/D sau sagetile stanga/dreapta. Sariutrea se realizeaza cu Space sau sageata sus.\par
+\b Coliziuni:\b0 Rigidbody2D si BoxCollider2D/CapsuleCollider2D/CircleCollider2D asigura coliziunile fizice.\par
+\b Monede:\b0 monedele aurii se rotesc si plutesc vizual; atingerea lor creste scorul si elimina moneda din scena.\par
+\b Inamici:\b0 gandacii au carapace colorate, pete, antene, ochi si sase picioare animate. Se deplaseaza intre doua limite; jucatorul ii poate invinge sarind deasupra lor, iar contactul lateral pierde o viata.\par
+\b Vieti:\b0 jocul incepe cu trei vieti. La atingerea unui hazard sau la un contact gresit cu un inamic se pierde o viata.\par
+\b Checkpoint:\b0 actualizeaza pozitia de respawn pentru jucator.\par
+\b Animatie:\b0 personajul isi misca bratele si picioarele in timpul mersului; monedele se rotesc si plutesc, iar picioarele gandacilor se misca in timpul patrularii.\par
+\b Scor si record:\b0 monedele curente si recordul sunt salvate cu PlayerPrefs.\par
+\par
+\b 4. Principalele componente Unity utilizate\b0\par
+\b ForestQuestBootstrap:\b0 creeaza dinamic meniul, nivelul si ecranul final, astfel incat proiectul poate fi rulat fara scene configurate manual.\par
+\b Rigidbody2D:\b0 controleaza miscarea fizica si gravitatia personajului.\par
+\b Collider2D:\b0 detecteaza coliziunile si trigger-ele pentru monede, checkpoint, hazard si steag.\par
+\b SpriteRenderer:\b0 afiseaza formele grafice procedurale ale personajului, monedelor si decorului forestier.\par
+\b Camera:\b0 urmareste jucatorul pe orizontala.\par
+\b Universal Render Pipeline (URP):\b0 conducta de randare Scriptable Render Pipeline selectata pentru proiect, in locul Built-In Render Pipeline.\par
+Asset-ul URP este asignat in Graphics Settings si pentru toate nivelurile de calitate; configurarea se poate reface din meniul Forest Quest -> Configure URP.\par
+\b Canvas/Text/Button:\b0 construiesc interfata utilizator si meniurile.\par
+\b PlayerPrefs:\b0 pastreaza scorul si recordul intre executii ale jocului.\par
+\b Time.deltaTime:\b0 face miscarea independenta de frecventa cadrelor.\par
+\par
+\b 5. Principalele functii implementate\b0\par
+\b PlayerController2D.Update():\b0 citeste intrarile tastelor, calculeaza viteza orizontala si cere o saritura.\par
+\b PlayerController2D.FixedUpdate():\b0 verifica solul cu un Raycast si aplica forta sariturii.\par
+\b EnemyPatrol.Update():\b0 deplaseaza gandacul si inverseaza directia la limitele stabilite.\par
+\b EnemyVisual.Update():\b0 animeaza picioarele gandacului si misca usor carapacea.\par
+\b EnemyPatrol.OnCollisionEnter2D():\b0 detecteaza daca jucatorul aterizeaza deasupra inamicului sau este lovit lateral.\par
+\b Coin.OnTriggerEnter2D():\b0 verifica coliziunea cu jucatorul, incrementeaza scorul si distruge moneda.\par
+\b Hazard.OnTriggerEnter2D():\b0 informeaza GameManager despre pierderea unei vieti.\par
+\b GameManager.AddCoin():\b0 adauga puncte si actualizeaza interfata.\par
+\b GameManager.PlayerHit():\b0 decrementeaza vietile, reactiveaza jucatorul la checkpoint sau deschide ecranul final.\par
+\b GameManager.CompleteLevel():\b0 verifica recordul si incarca scena de final.\par
+\b GameManager.SetCheckpoint():\b0 actualizeaza pozitia de reaparitie.\par
+\b MenuController.StartGame():\b0 incarca scena Level1.\par
+\b MenuController.BackToMenu():\b0 incarca meniul principal.\par
+\b MenuController.QuitGame():\b0 inchide aplicatia.\par
+\b UIManager.UpdateValues():\b0 modifica textele pentru monede si vieti.\par
+\b CameraFollow.LateUpdate():\b0 urmareste jucatorul cu o interpolare lina.\par
+\b CoinVisual.Update():\b0 animeaza moneda prin rotatie si plutire fara a misca zona de coliziune.\par
+\b ForestQuestBootstrap.BuildLevel():\b0 construieste platformele, personajul, monedele, inamicii, obstacolele si interfata nivelului.\par
+\par
+\b 6. Rularea proiectului\b0\par
+Deschide dosarul Forest-Quest in Unity Hub. Deschide o scena goala si apasa Play; meniul jocului este creat automat. Apasa Joaca pentru a incepe. Pentru construirea executabilului: File -> Build Profiles -> selecteaza Windows si apasa Build.\par
+\par
+\b 7. Concluzii\b0\par
+Proiectul utilizeaza componente fundamentale 2D din Unity: fizica, coliziuni, scene, UI, camera, salvarea scorului si scripturi C#. Structura modulara permite adaugarea usoara a unor noi nivele, inamici, monede si mecanici.\par
+}
